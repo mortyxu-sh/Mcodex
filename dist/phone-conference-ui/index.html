@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>电话会议管理台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="site-header">
+        <a class="logo" href="#">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.6 2.8h4.2l2 5-2.4 1.4a13.7 13.7 0 0 0 4.4 4.4l1.4-2.4 5 2v4.2c0 1.6-1.3 2.8-2.9 2.7C9.2 19.4 4.6 14.8 3.9 5.7 3.8 4.1 5 2.8 6.6 2.8Z"/></svg>
+          </span>
+          <strong>Conference OS</strong>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#booking">预定会议</a>
+          <a href="#status">状态查询</a>
+          <a href="#history">历史会议</a>
+          <a href="#manage">会议管理</a>
+        </nav>
+        <div class="header-actions">
+          <a class="login-link" href="#history">查询会议</a>
+          <span class="btn-border-wrap">
+            <button class="pill-button" type="button" data-open-booking>新建会议</button>
+          </span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="dashboard">
+          <div class="hero-copy">
+            <p class="eyebrow">电话会议管理页面</p>
+            <h1><span>会议调度、状态查询与管理</span>，现在只需一个控制台。</h1>
+            <p class="hero-subtitle">
+              面向运营、客服、项目团队的会议中台。快速预定会议，实时观察接入质量，追踪历史记录，并对进行中的会议执行静音、切线、结束等管理动作。
+            </p>
+            <div class="hero-actions">
+              <span class="btn-border-wrap">
+                <button class="pill-button large" type="button" data-open-booking>
+                  开始预定
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </span>
+              <button class="soft-button" type="button">查看运行状态</button>
+            </div>
+            <div class="cursor-note">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 2 24 14l-9 2.4L11.8 25 4 2Z"/></svg>
+              <span>Dispatch</span>
+            </div>
+          </div>
+
+          <div class="orbit-stage" aria-label="会议状态可视化">
+            <div class="orbit orbit-4 spin-left">
+              <span class="node n1">客服</span>
+              <span class="node n2 square">项目</span>
+              <span class="node n3">外呼</span>
+            </div>
+            <div class="orbit orbit-3 spin-right">
+              <span class="node n4 square">SIP</span>
+              <span class="node n5">录音</span>
+            </div>
+            <div class="orbit orbit-2 spin-right-slow">
+              <span class="node n6">质检</span>
+              <span class="node n7 square">运维</span>
+            </div>
+            <div class="orbit orbit-1 spin-left-slow">
+              <div class="center-stat">
+                <strong data-count>20k+</strong>
+                <span>Minutes Today</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-strip" aria-label="会议概览">
+          <article><span>进行中会议</span><strong>18</strong><small>较昨日 +12%</small></article>
+          <article><span>今日预定</span><strong>64</strong><small>9 场待开始</small></article>
+          <article><span>平均接入时延</span><strong>286ms</strong><small>SIP 网关质量良好</small></article>
+          <article><span>异常会议</span><strong>2</strong><small>需人工介入</small></article>
+        </section>
+
+        <section class="control-grid">
+          <article class="glass-panel booking-card" id="booking">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Booking</p>
+                <h2>预定会议</h2>
+              </div>
+              <span class="panel-badge">自动分配会议号</span>
+            </div>
+            <form class="booking-form">
+              <label>
+                <span>会议主题</span>
+                <input type="text" value="营销系统需求评审会" />
+              </label>
+              <div class="form-row">
+                <label>
+                  <span>开始时间</span>
+                  <input type="datetime-local" value="2026-07-10T15:30" />
+                </label>
+                <label>
+                  <span>预计时长</span>
+                  <select>
+                    <option>30 分钟</option>
+                    <option selected>60 分钟</option>
+                    <option>90 分钟</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  <span>主持人号码</span>
+                  <input type="tel" value="138****9021" />
+                </label>
+                <label>
+                  <span>会议规模</span>
+                  <select>
+                    <option>10 人以内</option>
+                    <option selected>50 人以内</option>
+                    <option>200 人以内</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>参会号码</span>
+                <textarea rows="4">186****1200, 187****8820, 021-55667788, 400-800-1000</textarea>
+              </label>
+              <div class="form-actions">
+                <button class="soft-button" type="button">保存草稿</button>
+                <button class="pill-button inline" type="submit">提交预定</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="glass-panel" id="status">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Live Status</p>
+                <h2>会议状态查询</h2>
+              </div>
+              <span class="live-dot">实时</span>
+            </div>
+            <div class="search-row">
+              <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/></svg>
+                <input type="search" placeholder="输入会议号、主持人或号码" data-filter />
+              </label>
+              <button class="soft-button compact" type="button">查询</button>
+            </div>
+            <div class="meeting-list" data-meeting-list>
+              <section class="meeting-card" data-keywords="890128 active 营销系统需求评审会 138">
+                <div class="meeting-head">
+                  <span class="status-pill live">进行中</span>
+                  <span class="mono">#890128</span>
+                </div>
+                <h3>营销系统需求评审会</h3>
+                <p>主持人 138****9021 · 36/50 人在线 · 已进行 24 分钟</p>
+                <div class="signal-bar"><span style="width:92%"></span></div>
+                <div class="meeting-actions">
+                  <button type="button">查看详情</button>
+                  <button type="button">静音全员</button>
+                  <button type="button" class="danger-text">结束会议</button>
+                </div>
+              </section>
+              <section class="meeting-card warning" data-keywords="890122 warning 客服排队复盘会 021">
+                <div class="meeting-head">
+                  <span class="status-pill warning">质量告警</span>
+                  <span class="mono">#890122</span>
+                </div>
+                <h3>客服排队复盘会</h3>
+                <p>主持人 021-55667788 · 18/30 人在线 · 丢包率 4.2%</p>
+                <div class="signal-bar warning"><span style="width:67%"></span></div>
+                <div class="meeting-actions">
+                  <button type="button">切换线路</button>
+                  <button type="button">导出日志</button>
+                  <button type="button" class="danger-text">结束会议</button>
+                </div>
+              </section>
+              <section class="meeting-card" data-keywords="890130 pending 项目周会 400">
+                <div class="meeting-head">
+                  <span class="status-pill pending">待开始</span>
+                  <span class="mono">#890130</span>
+                </div>
+                <h3>项目周会</h3>
+                <p>主持人 400-800-1000 · 15:30 开始 · 12 位参会人</p>
+                <div class="meeting-actions">
+                  <button type="button">编辑</button>
+                  <button type="button">发送通知</button>
+                  <button type="button">提前开始</button>
+                </div>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="glass-panel history-panel" id="history">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">History & Management</p>
+              <h2>历史会议查询 / 会议管理</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="历史会议筛选">
+              <button class="active" type="button">全部</button>
+              <button type="button">已完成</button>
+              <button type="button">异常</button>
+            </div>
+          </div>
+          <div class="table-toolbar">
+            <label><span>日期范围</span><select><option>今天</option><option selected>近 7 天</option><option>近 30 天</option></select></label>
+            <label><span>会议状态</span><select><option>全部状态</option><option>已完成</option><option>异常结束</option></select></label>
+            <button class="soft-button compact" type="button">导出报表</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>会议号</th><th>主题</th><th>主持人</th><th>时间</th><th>状态</th><th>参会峰值</th><th>操作</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">#889921</td><td>极兔排队需求上线确认</td><td>王经理</td><td>2026-07-10 10:00</td><td><span class="status-pill done">已完成</span></td><td>42</td><td><button class="link-button" type="button">回放 / 纪要</button></td></tr>
+                <tr><td class="mono">#889886</td><td>AXB 号码替换故障复盘</td><td>李工</td><td>2026-07-09 18:30</td><td><span class="status-pill warning">异常结束</span></td><td>16</td><td><button class="link-button" type="button">查看日志</button></td></tr>
+                <tr><td class="mono">#889702</td><td>云电话回归测试评审</td><td>周同学</td><td>2026-07-08 14:00</td><td><span class="status-pill done">已完成</span></td><td>28</td><td><button class="link-button" type="button">复制会议</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="logo-ticker" aria-label="会议能力模块">
+          <div class="ticker-track">
+            <span>SIP Gateway</span><span>Recording</span><span>Quality Monitor</span><span>Schedule</span><span>History</span>
+            <span>SIP Gateway</span><span>Recording</span><span>Quality Monitor</span><span>Schedule</span><span>History</span>
+            <span>SIP Gateway</span><span>Recording</span><span>Quality Monitor</span><span>Schedule</span><span>History</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast>会议预定已提交，会议号 #890131</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
